@@ -1,0 +1,12 @@
+{
+  "target_cluster": "chunk:edge_empty",
+  "hypothesis": "v0 sửa đúng ca được báo (giữ batch cuối thiếu, đúng ví dụ công khai [3, 1, 4] với size 2) nhưng bỏ qua yêu cầu thứ hai trong issue: từ chối input rỗng và size không dương. Prompt v0 có quy tắc riêng cho paginate, parse_ts, round_money, normalize_name, merge_config nhưng không có gì cho họ chunk, nên cả 3 tác vụ chunk ở dev qua test công khai mà trượt evaluator với tag edge_empty.",
+  "lesson": "Chunk helpers must keep the final partial batch and must reject empty input and a nonpositive size by raising ValueError.",
+  "evidence_task_ids": [
+    "dev-chunk-50ce085b3a",
+    "dev-chunk-5a0b7d48d0",
+    "dev-chunk-f227677edf"
+  ],
+  "predicted_delta_pp": 12.5,
+  "predicted_token_change_pct": 7
+}
