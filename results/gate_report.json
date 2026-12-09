@@ -1,0 +1,71 @@
+{
+  "base_hash": "964ede15b100d6215f1234a16d2165c93deacaf6119de153417ed8f2e63e973c",
+  "cand_hash": "6985af47a1554dd00da48e36a48c56ff44a484c7072bf1a46a44651193c9cfac",
+  "decision": "ACCEPT",
+  "exit_code": 0,
+  "lock_hash": "3c0d21cf6aed238f9ac19a85782f22aefe8b95d1cee15e49b18ea660c15aae12",
+  "prereg_hash": "bc36f1224f4aef95bcb91edd1280ad5fb0d11705844737b6233e838aba30abee",
+  "reasons": [],
+  "stats": {
+    "b": 6,
+    "base_tokens_per_task": 466.55,
+    "c": 1,
+    "c_protected": 0,
+    "cand_tokens_per_task": 497.9,
+    "ci_pp": [
+      2.5,
+      22.5
+    ],
+    "critical": 0,
+    "delta_pp": 12.5,
+    "flips": [
+      {
+        "direction": "b",
+        "family": "chunk",
+        "protected": false,
+        "task_id": "val-chunk-09ac7d7dec"
+      },
+      {
+        "direction": "b",
+        "family": "chunk",
+        "protected": false,
+        "task_id": "val-chunk-3877a78313"
+      },
+      {
+        "direction": "b",
+        "family": "chunk",
+        "protected": false,
+        "task_id": "val-chunk-aca6163b3d"
+      },
+      {
+        "direction": "b",
+        "family": "merge_config",
+        "protected": false,
+        "task_id": "val-merge-config-ab1d9cd77f"
+      },
+      {
+        "direction": "b",
+        "family": "normalize_name",
+        "protected": false,
+        "task_id": "val-normalize-name-9e8f1ddaab"
+      },
+      {
+        "direction": "c",
+        "family": "paginate",
+        "protected": false,
+        "task_id": "val-paginate-cc75e65985"
+      },
+      {
+        "direction": "b",
+        "family": "parse_ts",
+        "protected": false,
+        "task_id": "val-parse-ts-8ddd7cdd5c"
+      }
+    ],
+    "n": 40,
+    "n00": 14,
+    "n11": 19,
+    "p_value": 0.125,
+    "token_increase_pct": 6.719537027113922
+  }
+}
