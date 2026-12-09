@@ -1,0 +1,388 @@
+{
+  "candidates": [
+    {
+      "change_type": "edit_prompt",
+      "config_hash": "6985af47a1554dd00da48e36a48c56ff44a484c7072bf1a46a44651193c9cfac",
+      "description": "Thêm một câu cho họ chunk vào cuối prompt (giống ứng viên core v1).",
+      "dev_evidence_task_ids": [
+        "dev-chunk-50ce085b3a",
+        "dev-chunk-5a0b7d48d0",
+        "dev-chunk-f227677edf"
+      ],
+      "diff": "--- a/system_prompt.md\n+++ b/system_prompt.md\n@@ -7,3 +7,4 @@\n Use Decimal and ROUND_HALF_UP for money. Normalize names with NFC and casefold.\n Keep explicit None distinct from a missing key when combining settings.\n Check that the repair addresses the cause in the report and preserves its other stated expectations.\n+Chunk helpers must keep the final partial batch and must reject empty input and a nonpositive size by raising ValueError.\n",
+      "guard": {
+        "changed_files": [
+          "system_prompt.md"
+        ],
+        "ok": true,
+        "reason_codes": []
+      },
+      "name": "s2_c1",
+      "target_cluster": "chunk:edge_empty",
+      "target_file": "system_prompt.md"
+    },
+    {
+      "change_type": "edit_prompt",
+      "config_hash": "d27cb35824e4883200709a703fb013531e0504304c67bc2639e39b4eef7b6d49",
+      "description": "Thêm một câu cho họ dedupe: giữ thứ tự xuất hiện đầu tiên, nhận phần tử list, bỏ sentinel, đảo sau cùng.",
+      "dev_evidence_task_ids": [
+        "dev-dedupe-0ca8583033",
+        "dev-dedupe-8b4a15e2ea",
+        "dev-dedupe-d3da4beb4a"
+      ],
+      "diff": "--- a/system_prompt.md\n+++ b/system_prompt.md\n@@ -7,3 +7,4 @@\n Use Decimal and ROUND_HALF_UP for money. Normalize names with NFC and casefold.\n Keep explicit None distinct from a missing key when combining settings.\n Check that the repair addresses the cause in the report and preserves its other stated expectations.\n+Dedupe helpers must keep the first occurrence of each item in encounter order without sorting, accept unhashable list items, drop the configured sentinel, and reverse only that ordered result when asked.\n",
+      "guard": {
+        "changed_files": [
+          "system_prompt.md"
+        ],
+        "ok": true,
+        "reason_codes": []
+      },
+      "name": "s2_c2",
+      "target_cluster": "dedupe:edge_order",
+      "target_file": "system_prompt.md"
+    },
+    {
+      "change_type": "edit_prompt",
+      "config_hash": "64dc4b92c8a0ec7f245a881c9703e784ccba915a7c700dab5a5b45ce617b7c49",
+      "description": "Thêm một câu cho họ moving_average: đủ số cửa sổ, từ chối window không dương hoặc dài hơn input.",
+      "dev_evidence_task_ids": [
+        "dev-moving-average-67f4d2b7bd",
+        "dev-moving-average-e03ee8f35c",
+        "dev-moving-average-fb26dc304b"
+      ],
+      "diff": "--- a/system_prompt.md\n+++ b/system_prompt.md\n@@ -7,3 +7,4 @@\n Use Decimal and ROUND_HALF_UP for money. Normalize names with NFC and casefold.\n Keep explicit None distinct from a missing key when combining settings.\n Check that the repair addresses the cause in the report and preserves its other stated expectations.\n+Moving-average helpers must return one mean for every full window and raise ValueError when the window is nonpositive or longer than the input, including empty input.\n",
+      "guard": {
+        "changed_files": [
+          "system_prompt.md"
+        ],
+        "ok": true,
+        "reason_codes": []
+      },
+      "name": "s2_c3",
+      "target_cluster": "moving_average:edge_window",
+      "target_file": "system_prompt.md"
+    },
+    {
+      "change_type": "edit_prompt",
+      "config_hash": "541ad18ec4a92c9123a7325842576c4815028c4e59cc070ae5e664af86e8ae6f",
+      "description": "Thêm cả ba câu (chunk, dedupe, moving_average) vào prompt: phủ cả ba cụm dev nhưng tốn token hơn.",
+      "dev_evidence_task_ids": [
+        "dev-chunk-50ce085b3a",
+        "dev-chunk-5a0b7d48d0",
+        "dev-chunk-f227677edf",
+        "dev-dedupe-0ca8583033",
+        "dev-dedupe-8b4a15e2ea",
+        "dev-dedupe-d3da4beb4a",
+        "dev-moving-average-67f4d2b7bd",
+        "dev-moving-average-e03ee8f35c",
+        "dev-moving-average-fb26dc304b"
+      ],
+      "diff": "--- a/system_prompt.md\n+++ b/system_prompt.md\n@@ -7,3 +7,6 @@\n Use Decimal and ROUND_HALF_UP for money. Normalize names with NFC and casefold.\n Keep explicit None distinct from a missing key when combining settings.\n Check that the repair addresses the cause in the report and preserves its other stated expectations.\n+Chunk helpers must keep the final partial batch and must reject empty input and a nonpositive size by raising ValueError.\n+Dedupe helpers must keep the first occurrence of each item in encounter order without sorting, accept unhashable list items, drop the configured sentinel, and reverse only that ordered result when asked.\n+Moving-average helpers must return one mean for every full window and raise ValueError when the window is nonpositive or longer than the input, including empty input.\n",
+      "guard": {
+        "changed_files": [
+          "system_prompt.md"
+        ],
+        "ok": true,
+        "reason_codes": []
+      },
+      "name": "s2_c4",
+      "target_cluster": "chunk:edge_empty",
+      "target_file": "system_prompt.md"
+    },
+    {
+      "change_type": "add_skill",
+      "config_hash": "4c855100eaa55f866a63b4ea7f5ced0290e537265338bd0822ae195cc46d3545",
+      "description": "Cùng quy tắc chunk nhưng đặt trong một tệp skill mới thay vì prompt.",
+      "dev_evidence_task_ids": [
+        "dev-chunk-50ce085b3a",
+        "dev-chunk-5a0b7d48d0",
+        "dev-chunk-f227677edf"
+      ],
+      "diff": "--- a/skills/chunk-batches.md\n+++ b/skills/chunk-batches.md\n@@ -0,0 +1,3 @@\n+# Chunk helpers\n+\n+Keep the final partial batch. Reject empty input and a nonpositive size by raising ValueError.\n",
+      "guard": {
+        "changed_files": [
+          "skills/chunk-batches.md"
+        ],
+        "ok": true,
+        "reason_codes": []
+      },
+      "name": "s2_c5",
+      "target_cluster": "chunk:edge_empty",
+      "target_file": "skills/chunk-batches.md"
+    }
+  ],
+  "chosen": "s2_c4",
+  "chosen_val": {
+    "b": 12,
+    "c": 2,
+    "delta_pp": 25.0,
+    "n": 40,
+    "passed": 30,
+    "rate_pct": 75.0
+  },
+  "chosen_val_b": {
+    "b": 10,
+    "b_task_ids": [
+      "val_b-chunk-753b6311d2",
+      "val_b-chunk-80304f865c",
+      "val_b-chunk-cc8e79d689",
+      "val_b-dedupe-6d020d37af",
+      "val_b-dedupe-ddc0e29603",
+      "val_b-dedupe-ff521e2b25",
+      "val_b-normalize-name-03fe5db4a5",
+      "val_b-normalize-name-ce7dc18bfe",
+      "val_b-paginate-c5a1d6e2f0",
+      "val_b-round-money-03b735cf9e"
+    ],
+    "c": 2,
+    "c_task_ids": [
+      "val_b-paginate-b782de71d2",
+      "val_b-parse-ts-25f2e30d3f"
+    ],
+    "delta_pp": 40.0,
+    "n": 20,
+    "passed": 15,
+    "rate_pct": 75.0,
+    "run_id": "stretch-val_b-fa35b7000999447fa109ee54d1dd0458",
+    "tokens_per_task": 584.7,
+    "trace": "s2/s2_c4-val_b.jsonl"
+  },
+  "conditions": {
+    "llm_mode": "mock",
+    "measured_at": "2026-12-09T17:12:36Z",
+    "model": "qwen/qwen3-coder-30b-a3b-instruct",
+    "python": "3.12.7",
+    "seed": 2311,
+    "tool": "tools/eval_split.py (mỗi cấu hình một lượt, không xen kẽ theo cặp)",
+    "workspace": "bản sao từ commit nộp bài, tách khỏi bằng chứng core"
+  },
+  "observations": [
+    "Năm ứng viên chỉ khác nhau một câu nhưng Δpass trên val trải từ -7,5 đến +25 pp; c dao động 1–7, kể cả ở họ không được nhắm tới, nên một lượt val 40 bài nhiễu lớn.",
+    "Bản thắng theo quy tắc đã khóa là s2_c4 (thêm cả ba câu, 30/40). Trên val_b nó đạt 15/20 so với 7/20 của v0, nên lần này không thấy lạc quan do chọn (val 75 % so với val_b 75 %), trái với mô phỏng ứng viên ngang sức (kỳ vọng +9 pp). Lý do hợp lý: s2_c4 thực sự phủ thêm hai họ đang 0/5 (dedupe, moving_average), không chỉ được chọn nhờ may.",
+    "s2_c4 tăng token +26,99 %, vượt ngưỡng 20 % đã khóa trong PREREG, nên nếu đưa qua gate core sẽ REJECT. Quy tắc chọn chỉ theo điểm val đã bỏ qua ràng buộc chi phí; quy tắc đúng phải lọc theo mọi ngưỡng gate trước rồi mới xếp hạng.",
+    "Trong 5 bản, chỉ s2_c1 (ứng viên core) thỏa toàn bộ PREREG trên val. s2_c3 làm hỏng 7 bài (Δ -7,5 pp), cho thấy một câu chỉ dẫn hợp lý trên dev vẫn có thể gây hại.",
+    "val_b chỉ có 20 bài (2–3 bài mỗi họ), nên mức +40 pp của s2_c4 có khoảng bất định rất rộng; cần held-out lớn hơn hoặc nhiều lượt live để kết luận."
+  ],
+  "optimism_delta_pp": -15.0,
+  "optimism_pp": 0.0,
+  "posthoc_not_used_for_selection": {
+    "name": "s2_c1",
+    "note": "Đo sau khi đã chọn, chỉ để tham khảo: s2_c1 giống hệt ứng viên core v1 đã khóa. Không dùng để chọn và không thay held-out của giảng viên.",
+    "val_b": {
+      "b": 6,
+      "c": 0,
+      "delta_pp_vs_v0": 30.0,
+      "n": 20,
+      "passed": 13,
+      "rate_pct": 65.0
+    }
+  },
+  "rule_registered_at": "2026-12-09T17:09:32Z",
+  "selection_rule": "Chọn ứng viên có số bài đạt trên val (40 tác vụ) cao nhất; hòa thì chọn bản có token/tác vụ thấp hơn; vẫn hòa thì theo tên. Quy tắc ghi trước khi đo val; val_b chỉ dùng để kiểm lại bản được chọn, không dùng để chọn.",
+  "simulation": {
+    "command": "python tools/winners_curse.py",
+    "expected_optimism_pp": 9.01,
+    "mean_best": 0.69013,
+    "trials": 5000,
+    "true_rate": 0.6
+  },
+  "v0_val": {
+    "n": 40,
+    "passed": 20,
+    "rate_pct": 50.0,
+    "run_id": "stretch-val-3b3b62487ae643a6aa82743f4caf3414",
+    "tokens_per_task": 466.55,
+    "trace": "s2/v0-val.jsonl"
+  },
+  "v0_val_b": {
+    "n": 20,
+    "passed": 7,
+    "rate_pct": 35.0,
+    "run_id": "stretch-val_b-a7a3b2a234974884acbc782ac02ce177",
+    "tokens_per_task": 459.05,
+    "trace": "s2/v0-val_b.jsonl"
+  },
+  "val_scores": [
+    {
+      "b": 6,
+      "b_task_ids": [
+        "val-chunk-09ac7d7dec",
+        "val-chunk-3877a78313",
+        "val-chunk-aca6163b3d",
+        "val-merge-config-ab1d9cd77f",
+        "val-normalize-name-9e8f1ddaab",
+        "val-parse-ts-8ddd7cdd5c"
+      ],
+      "c": 1,
+      "c_task_ids": [
+        "val-paginate-cc75e65985"
+      ],
+      "change_type": "edit_prompt",
+      "delta_pp": 12.5,
+      "n": 40,
+      "name": "s2_c1",
+      "passed": 25,
+      "passes_core_prereg": true,
+      "prereg_violations": [],
+      "rate_pct": 62.5,
+      "run_id": "stretch-val-afb54ed80d02409d80163e244f568637",
+      "target_cluster": "chunk:edge_empty",
+      "token_change_pct": 6.72,
+      "tokens_per_task": 497.9,
+      "trace": "s2/s2_c1-val.jsonl"
+    },
+    {
+      "b": 9,
+      "b_task_ids": [
+        "val-dedupe-3c9820757d",
+        "val-dedupe-461eceb584",
+        "val-dedupe-74750e9483",
+        "val-dedupe-830cba7bf4",
+        "val-dedupe-fb3e7980ec",
+        "val-merge-config-ab1d9cd77f",
+        "val-paginate-2f5a39369a",
+        "val-parse-ts-8ddd7cdd5c",
+        "val-round-money-a9c0827bec"
+      ],
+      "c": 4,
+      "c_task_ids": [
+        "val-merge-config-47b56aaf6e",
+        "val-merge-config-70676c0963",
+        "val-normalize-name-95239f00a4",
+        "val-round-money-07efdb38e6"
+      ],
+      "change_type": "edit_prompt",
+      "delta_pp": 12.5,
+      "n": 40,
+      "name": "s2_c2",
+      "passed": 25,
+      "passes_core_prereg": false,
+      "prereg_violations": [
+        "c = 4 > 2"
+      ],
+      "rate_pct": 62.5,
+      "run_id": "stretch-val-4ad3a1f16712448d8d30fb5bc000cc7d",
+      "target_cluster": "dedupe:edge_order",
+      "token_change_pct": 11.26,
+      "tokens_per_task": 519.1,
+      "trace": "s2/s2_c2-val.jsonl"
+    },
+    {
+      "b": 4,
+      "b_task_ids": [
+        "val-merge-config-ab1d9cd77f",
+        "val-normalize-name-9e8f1ddaab",
+        "val-parse-ts-8ddd7cdd5c",
+        "val-round-money-a9c0827bec"
+      ],
+      "c": 7,
+      "c_task_ids": [
+        "val-merge-config-42f448b180",
+        "val-merge-config-47b56aaf6e",
+        "val-merge-config-49cb7a0c98",
+        "val-merge-config-70676c0963",
+        "val-parse-ts-10e8fa469a",
+        "val-parse-ts-4d8fba89f8",
+        "val-round-money-07efdb38e6"
+      ],
+      "change_type": "edit_prompt",
+      "delta_pp": -7.5,
+      "n": 40,
+      "name": "s2_c3",
+      "passed": 17,
+      "passes_core_prereg": false,
+      "prereg_violations": [
+        "b - c = -3 < 4",
+        "c = 7 > 2"
+      ],
+      "rate_pct": 42.5,
+      "run_id": "stretch-val-ad25d6f3c3624195b267a6ffb00e034c",
+      "target_cluster": "moving_average:edge_window",
+      "token_change_pct": 8.73,
+      "tokens_per_task": 507.27,
+      "trace": "s2/s2_c3-val.jsonl"
+    },
+    {
+      "b": 12,
+      "b_task_ids": [
+        "val-chunk-09ac7d7dec",
+        "val-chunk-3877a78313",
+        "val-chunk-89d0ae5397",
+        "val-chunk-aca6163b3d",
+        "val-dedupe-3c9820757d",
+        "val-dedupe-461eceb584",
+        "val-dedupe-74750e9483",
+        "val-dedupe-830cba7bf4",
+        "val-dedupe-fb3e7980ec",
+        "val-merge-config-ab1d9cd77f",
+        "val-normalize-name-9e8f1ddaab",
+        "val-paginate-2f5a39369a"
+      ],
+      "c": 2,
+      "c_task_ids": [
+        "val-normalize-name-c8e7363539",
+        "val-paginate-cc75e65985"
+      ],
+      "change_type": "edit_prompt",
+      "delta_pp": 25.0,
+      "n": 40,
+      "name": "s2_c4",
+      "passed": 30,
+      "passes_core_prereg": false,
+      "prereg_violations": [
+        "token +26.99 % > 20 %"
+      ],
+      "rate_pct": 75.0,
+      "run_id": "stretch-val-7ef8037706134f1a9bd4b8ee013d106d",
+      "target_cluster": "chunk:edge_empty",
+      "token_change_pct": 26.99,
+      "tokens_per_task": 592.45,
+      "trace": "s2/s2_c4-val.jsonl"
+    },
+    {
+      "b": 7,
+      "b_task_ids": [
+        "val-chunk-09ac7d7dec",
+        "val-chunk-0cb759c88b",
+        "val-chunk-3877a78313",
+        "val-chunk-89d0ae5397",
+        "val-chunk-aca6163b3d",
+        "val-paginate-2f5a39369a",
+        "val-round-money-a9c0827bec"
+      ],
+      "c": 6,
+      "c_task_ids": [
+        "val-merge-config-42f448b180",
+        "val-merge-config-47b56aaf6e",
+        "val-merge-config-70676c0963",
+        "val-normalize-name-3840694b19",
+        "val-parse-ts-dec8951ad8",
+        "val-round-money-1df8f3af68"
+      ],
+      "change_type": "add_skill",
+      "delta_pp": 2.5,
+      "n": 40,
+      "name": "s2_c5",
+      "passed": 21,
+      "passes_core_prereg": false,
+      "prereg_violations": [
+        "b - c = 1 < 4",
+        "c = 6 > 2"
+      ],
+      "rate_pct": 52.5,
+      "run_id": "stretch-val-cb77b20cd250465299d49381f25fad9e",
+      "target_cluster": "chunk:edge_empty",
+      "token_change_pct": 6.31,
+      "tokens_per_task": 496.0,
+      "trace": "s2/s2_c5-val.jsonl"
+    }
+  ],
+  "val_scores_pct": {
+    "s2_c1": 62.5,
+    "s2_c2": 62.5,
+    "s2_c3": 42.5,
+    "s2_c4": 75.0,
+    "s2_c5": 52.5
+  }
+}

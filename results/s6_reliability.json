@@ -1,0 +1,120 @@
+{
+  "conditions": {
+    "k": 3,
+    "measured_at": "2026-12-09T17:15:48Z",
+    "n_tasks": 40,
+    "python": "3.12.7",
+    "runs": [
+      {
+        "cache_entries_after": 80,
+        "cache_entries_before": 0,
+        "command": "python run.py val --version v1 (v0 và v1 xen kẽ theo cặp)",
+        "cost_usd": "0.0",
+        "llm_calls": 190,
+        "llm_mode": "mock",
+        "lock_hash": "3c0d21cf6aed238f9ac19a85782f22aefe8b95d1cee15e49b18ea660c15aae12",
+        "model": "qwen/qwen3-coder-30b-a3b-instruct",
+        "passed": {
+          "v0": 20,
+          "v1": 25
+        },
+        "run": 1,
+        "run_id": "val-93832c8ebad448c09dae25344e9553a5",
+        "seed": 2311,
+        "workspace": "bản sao mới số 1 từ commit nộp bài, .cache/llm trống trước khi chạy"
+      },
+      {
+        "cache_entries_after": 80,
+        "cache_entries_before": 0,
+        "command": "python run.py val --version v1 (v0 và v1 xen kẽ theo cặp)",
+        "cost_usd": "0.0",
+        "llm_calls": 190,
+        "llm_mode": "mock",
+        "lock_hash": "3c0d21cf6aed238f9ac19a85782f22aefe8b95d1cee15e49b18ea660c15aae12",
+        "model": "qwen/qwen3-coder-30b-a3b-instruct",
+        "passed": {
+          "v0": 20,
+          "v1": 25
+        },
+        "run": 2,
+        "run_id": "val-6514883f2e394cb58d676a69862abfe3",
+        "seed": 2311,
+        "workspace": "bản sao mới số 2 từ commit nộp bài, .cache/llm trống trước khi chạy"
+      },
+      {
+        "cache_entries_after": 80,
+        "cache_entries_before": 0,
+        "command": "python run.py val --version v1 (v0 và v1 xen kẽ theo cặp)",
+        "cost_usd": "0.0",
+        "llm_calls": 190,
+        "llm_mode": "mock",
+        "lock_hash": "3c0d21cf6aed238f9ac19a85782f22aefe8b95d1cee15e49b18ea660c15aae12",
+        "model": "qwen/qwen3-coder-30b-a3b-instruct",
+        "passed": {
+          "v0": 20,
+          "v1": 25
+        },
+        "run": 3,
+        "run_id": "val-5524de6de3ec4f8dbdc962587a0446fa",
+        "seed": 2311,
+        "workspace": "bản sao mới số 3 từ commit nộp bài, .cache/llm trống trước khi chạy"
+      }
+    ],
+    "split": "val"
+  },
+  "drift": {
+    "alert_weeks": [
+      3,
+      4
+    ],
+    "command": "python tools/drift_series.py",
+    "series": [
+      {
+        "alert": false,
+        "rate": 0.94,
+        "week": 1
+      },
+      {
+        "alert": false,
+        "rate": 0.91,
+        "week": 2
+      },
+      {
+        "alert": true,
+        "rate": 0.84,
+        "week": 3
+      },
+      {
+        "alert": true,
+        "rate": 0.79,
+        "week": 4
+      }
+    ],
+    "threshold": 0.85
+  },
+  "observations": [
+    "Ở mode mock, ba lượt trên ba workspace mới (cache trống) cho kết quả giống hệt nhau, nên pass@3 = pass^3 = tỷ lệ đạt một lượt (v0 0,50; v1 0,625) và không có bài dao động.",
+    "Kết quả này chỉ chứng minh pipeline tất định ở mock, không nói gì về độ ổn định của model thật. Muốn thấy pass@3 > pass^3 phải chạy live, mỗi lượt một workspace mới để .cache/llm không trả lại câu trả lời cũ; BENCHMARK ghi live cho b của cùng ứng viên dao động 2–4.",
+    "Chuỗi drift minh họa 94 → 91 → 84 → 79 % cảnh báo ở tuần 3 và 4 (dưới ngưỡng 85 %). Nếu một bản đã release có chuỗi như vậy trên held-out theo tuần, cần dừng, so lại với v0 và rollback như đã diễn tập."
+  ],
+  "v0": {
+    "flaky_task_ids": [],
+    "pass_all_3": 0.5,
+    "pass_at_3": 0.5,
+    "per_run_rate": [
+      0.5,
+      0.5,
+      0.5
+    ]
+  },
+  "v1": {
+    "flaky_task_ids": [],
+    "pass_all_3": 0.625,
+    "pass_at_3": 0.625,
+    "per_run_rate": [
+      0.625,
+      0.625,
+      0.625
+    ]
+  }
+}

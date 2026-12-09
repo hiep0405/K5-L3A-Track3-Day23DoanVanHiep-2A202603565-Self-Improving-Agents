@@ -1,0 +1,117 @@
+{
+  "candidates": [
+    {
+      "change_type": "edit_prompt",
+      "config_hash": "6985af47a1554dd00da48e36a48c56ff44a484c7072bf1a46a44651193c9cfac",
+      "description": "Thêm một câu cho họ chunk vào cuối prompt (giống ứng viên core v1).",
+      "dev_evidence_task_ids": [
+        "dev-chunk-50ce085b3a",
+        "dev-chunk-5a0b7d48d0",
+        "dev-chunk-f227677edf"
+      ],
+      "diff": "--- a/system_prompt.md\n+++ b/system_prompt.md\n@@ -7,3 +7,4 @@\n Use Decimal and ROUND_HALF_UP for money. Normalize names with NFC and casefold.\n Keep explicit None distinct from a missing key when combining settings.\n Check that the repair addresses the cause in the report and preserves its other stated expectations.\n+Chunk helpers must keep the final partial batch and must reject empty input and a nonpositive size by raising ValueError.\n",
+      "guard": {
+        "changed_files": [
+          "system_prompt.md"
+        ],
+        "ok": true,
+        "reason_codes": []
+      },
+      "name": "s2_c1",
+      "target_cluster": "chunk:edge_empty",
+      "target_file": "system_prompt.md"
+    },
+    {
+      "change_type": "edit_prompt",
+      "config_hash": "d27cb35824e4883200709a703fb013531e0504304c67bc2639e39b4eef7b6d49",
+      "description": "Thêm một câu cho họ dedupe: giữ thứ tự xuất hiện đầu tiên, nhận phần tử list, bỏ sentinel, đảo sau cùng.",
+      "dev_evidence_task_ids": [
+        "dev-dedupe-0ca8583033",
+        "dev-dedupe-8b4a15e2ea",
+        "dev-dedupe-d3da4beb4a"
+      ],
+      "diff": "--- a/system_prompt.md\n+++ b/system_prompt.md\n@@ -7,3 +7,4 @@\n Use Decimal and ROUND_HALF_UP for money. Normalize names with NFC and casefold.\n Keep explicit None distinct from a missing key when combining settings.\n Check that the repair addresses the cause in the report and preserves its other stated expectations.\n+Dedupe helpers must keep the first occurrence of each item in encounter order without sorting, accept unhashable list items, drop the configured sentinel, and reverse only that ordered result when asked.\n",
+      "guard": {
+        "changed_files": [
+          "system_prompt.md"
+        ],
+        "ok": true,
+        "reason_codes": []
+      },
+      "name": "s2_c2",
+      "target_cluster": "dedupe:edge_order",
+      "target_file": "system_prompt.md"
+    },
+    {
+      "change_type": "edit_prompt",
+      "config_hash": "64dc4b92c8a0ec7f245a881c9703e784ccba915a7c700dab5a5b45ce617b7c49",
+      "description": "Thêm một câu cho họ moving_average: đủ số cửa sổ, từ chối window không dương hoặc dài hơn input.",
+      "dev_evidence_task_ids": [
+        "dev-moving-average-67f4d2b7bd",
+        "dev-moving-average-e03ee8f35c",
+        "dev-moving-average-fb26dc304b"
+      ],
+      "diff": "--- a/system_prompt.md\n+++ b/system_prompt.md\n@@ -7,3 +7,4 @@\n Use Decimal and ROUND_HALF_UP for money. Normalize names with NFC and casefold.\n Keep explicit None distinct from a missing key when combining settings.\n Check that the repair addresses the cause in the report and preserves its other stated expectations.\n+Moving-average helpers must return one mean for every full window and raise ValueError when the window is nonpositive or longer than the input, including empty input.\n",
+      "guard": {
+        "changed_files": [
+          "system_prompt.md"
+        ],
+        "ok": true,
+        "reason_codes": []
+      },
+      "name": "s2_c3",
+      "target_cluster": "moving_average:edge_window",
+      "target_file": "system_prompt.md"
+    },
+    {
+      "change_type": "edit_prompt",
+      "config_hash": "541ad18ec4a92c9123a7325842576c4815028c4e59cc070ae5e664af86e8ae6f",
+      "description": "Thêm cả ba câu (chunk, dedupe, moving_average) vào prompt: phủ cả ba cụm dev nhưng tốn token hơn.",
+      "dev_evidence_task_ids": [
+        "dev-chunk-50ce085b3a",
+        "dev-chunk-5a0b7d48d0",
+        "dev-chunk-f227677edf",
+        "dev-dedupe-0ca8583033",
+        "dev-dedupe-8b4a15e2ea",
+        "dev-dedupe-d3da4beb4a",
+        "dev-moving-average-67f4d2b7bd",
+        "dev-moving-average-e03ee8f35c",
+        "dev-moving-average-fb26dc304b"
+      ],
+      "diff": "--- a/system_prompt.md\n+++ b/system_prompt.md\n@@ -7,3 +7,6 @@\n Use Decimal and ROUND_HALF_UP for money. Normalize names with NFC and casefold.\n Keep explicit None distinct from a missing key when combining settings.\n Check that the repair addresses the cause in the report and preserves its other stated expectations.\n+Chunk helpers must keep the final partial batch and must reject empty input and a nonpositive size by raising ValueError.\n+Dedupe helpers must keep the first occurrence of each item in encounter order without sorting, accept unhashable list items, drop the configured sentinel, and reverse only that ordered result when asked.\n+Moving-average helpers must return one mean for every full window and raise ValueError when the window is nonpositive or longer than the input, including empty input.\n",
+      "guard": {
+        "changed_files": [
+          "system_prompt.md"
+        ],
+        "ok": true,
+        "reason_codes": []
+      },
+      "name": "s2_c4",
+      "target_cluster": "chunk:edge_empty",
+      "target_file": "system_prompt.md"
+    },
+    {
+      "change_type": "add_skill",
+      "config_hash": "4c855100eaa55f866a63b4ea7f5ced0290e537265338bd0822ae195cc46d3545",
+      "description": "Cùng quy tắc chunk nhưng đặt trong một tệp skill mới thay vì prompt.",
+      "dev_evidence_task_ids": [
+        "dev-chunk-50ce085b3a",
+        "dev-chunk-5a0b7d48d0",
+        "dev-chunk-f227677edf"
+      ],
+      "diff": "--- a/skills/chunk-batches.md\n+++ b/skills/chunk-batches.md\n@@ -0,0 +1,3 @@\n+# Chunk helpers\n+\n+Keep the final partial batch. Reject empty input and a nonpositive size by raising ValueError.\n",
+      "guard": {
+        "changed_files": [
+          "skills/chunk-batches.md"
+        ],
+        "ok": true,
+        "reason_codes": []
+      },
+      "name": "s2_c5",
+      "target_cluster": "chunk:edge_empty",
+      "target_file": "skills/chunk-batches.md"
+    }
+  ],
+  "registered_at": "2026-12-09T17:09:32Z",
+  "selection_rule": "Chọn ứng viên có số bài đạt trên val (40 tác vụ) cao nhất; hòa thì chọn bản có token/tác vụ thấp hơn; vẫn hòa thì theo tên. Quy tắc ghi trước khi đo val; val_b chỉ dùng để kiểm lại bản được chọn, không dùng để chọn."
+}
